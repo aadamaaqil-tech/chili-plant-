@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chilli Plant Growth Dynamics - Agrotech Malaysia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen pb-12">
+
+    <header class="bg-gradient-to-r refinement bg-emerald-700 to-teal-600 text-white py-8 px-4 shadow-md mb-8">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-emerald-200 text-sm font-semibold tracking-wide uppercase">SFA: Agrotech Portfolio Component</p>
+            <h1 class="text-3xl md:text-4xl font-bold mt-1">Application of Derivatives in Chilli Plant Growth Rate</h1>
+            <p class="text-emerald-100 mt-2 max-w-2xl text-sm md:text-base">
+                Optimizing fertigation schedules and harvest windows for Malaysian Chilli varieties using calculus-driven growth models.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-1 space-y-6">
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                <h2 class="text-xl font-bold text-emerald-800 mb-3">The Agrotech Problem</h2>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    In Malaysia, maximizing the yield of high-demand varieties like <strong>Cili Kulai (Capsicum annuum)</strong> requires precise timing. Plants follow a sigmoidal (S-shaped) growth pattern. 
+                </p>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    By tracking the height $f(x)$ over a 12-week cycle, farmers can find the exact moment growth accelerates or slows down. The first derivative $f'(x)$ represents the <strong>instantaneous growth rate (cm/week)</strong>. Pinpointing the maximum growth rate helps agronomists time the transition from vegetative nutrients to reproductive (flowering) fertilizer formulations.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                <h2 class="text-xl font-bold text-emerald-800 mb-3">Mathematical Model</h2>
+                <p class="text-xs text-slate-500 mb-4">Based on historical MARDI (Malaysian Agricultural Research and Development Institute) growth curves modeled via a Logistic Growth Function:</p>
+                
+                <div class="space-y-4">
+                    <div class="bg-slate-50 p-3 rounded border border-slate-200">
+                        <span class="block text-xs font-semibold text-slate-500 uppercase">Growth Function f(x)</span>
+                        <div class="text-sm font-mono text-emerald-700 mt-1">
+                            $$f(x) = \frac{100}{1 + 15 \cdot e^{-0.65x}}$$
+                        </div>
+                        <span class="block text-xs text-slate-400 mt-1">Yields height in centimeters at week $x$.</span>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded border border-slate-200">
+                        <span class="block text-xs font-semibold text-slate-500 uppercase">Derivative f'(x) [Growth Rate]</span>
+                        <div class="text-sm font-mono text-teal-700 mt-1">
+                            $$f'(x) = \frac{975 \cdot e^{-0.65x}}{(1 + 15 \cdot e^{-0.65x})^2}$$
+                        </div>
+                        <span class="block text-xs text-slate-400 mt-1">Calculates exact growth speed (cm/week) at week $x$.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-xs text-slate-500">
+                <span class="font-bold block text-slate-700 mb-1">Data & Reference Sources:</span>
+                <ul class="list-disc list-inside space-y-1">
+                    <li>MARDI Manual: <em>Panduan Penanaman Cili Kulai Secara Fertigasi</em></li>
+                    <li>Department of Agriculture Malaysia (DOA) production manuals.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-6">
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                <div class="flex flex-wrap justify-between items-center mb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">12-Week Chilli Growth Curve Simulation</h2>
+                        <p class="text-xs text-slate-500">Click anywhere on the plot line to compute the derivative at that specific week.</p>
+                    </div>
+                    <span class="text-xs bg-emerald-100 text-emerald-800 font-medium px-2.5 py-0.5 rounded-full mt-1 sm:mt-0">
+                        Interactive Plot
+                    </span>
+                </div>
+                
+                <div class="relative w-full h-[350px] md:h-[400px]">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+
+            <div id="inspector-panel" class="bg-gradient-to-br from-slate-800 to-slate-950 text-white p-6 rounded-xl shadow-lg transition-all duration-300 transform scale-100">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="p-2 bg-emerald-500/20 rounded-lg text-emerald-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold">Real-time Agronomic Inspector</h3>
+                </div>
+
+                <div id="inspector-initial" class="text-slate-400 text-sm py-4 text-center border-2 border-dashed border-slate-700 rounded-lg">
+                    Click a data point on the line chart above to calculate the derivative $f'(x)$.
+                </div>
+
+                <div id="inspector-content" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-slate-800/60 p-4 rounded-lg border border-slate-700">
+                        <span class="text-xs text-slate-400 block uppercase font-semibold">Selected Timeline</span>
+                        <span id="out-week" class="text-2xl font-bold text-emerald-400">Week 0.0</span>
+                        <span class="block text-xs text-slate-400 mt-1">Since transplanting</span>
+                    </div>
+                    <div class="bg-slate-800/60 p-4 rounded-lg border border-slate-700">
+                        <span class="text-xs text-slate-400 block uppercase font-semibold">Plant Height $f(x)$</span>
+                        <span id="out-height" class="text-2xl font-bold text-slate-200">0.0 cm</span>
+                        <span class="block text-xs text-slate-400 mt-1">Cumulative growth</span>
+                    </div>
+                    <div class="bg-slate-800/60 p-4 rounded-lg border border-slate-700">
+                        <span class="text-xs text-slate-400 block uppercase font-semibold">Growth Speed $f'(x)$</span>
+                        <span id="out-rate" class="text-2xl font-bold text-amber-400">0.0 cm/wk</span>
+                        <span class="block text-xs text-slate-400 mt-1">Calculated Derivative</span>
+                    </div>
+                    <div class="md:col-span-3 bg-emerald-950/40 p-4 rounded-lg border border-emerald-800/50">
+                        <span class="text-xs text-emerald-400 block uppercase font-semibold tracking-wider mb-1">Agrotech Layman Breakdown</span>
+                        <p id="out-explanation" class="text-sm text-slate-200 leading-relaxed">
+                            Select a point to see the practical interpretation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // 1. Math equations mapped to JavaScript functions
+        // Logistic growth equation: f(x) = 100 / (1 + 15 * e^(-0.65x))
+        function calculateHeight(x) {
+            return 100 / (1 + 15 * Math.exp(-0.65 * x));
+        }
+
+        // Analytical Derivative: f'(x) = (975 * e^(-0.65x)) / (1 + 15 * e^(-0.65x))^2
+        function calculateDerivative(x) {
+            const num = 975 * Math.exp(-0.65 * x);
+            const den = Math.pow(1 + 15 * Math.exp(-0.65 * x), 2);
+            return num / den;
+        }
+
+        // Generate data array for the 12-week timeline (steps of 0.5 weeks for smooth curves)
+        const labels = [];
+        const heightData = [];
+        for (let x = 0; x <= 12; x += 0.5) {
+            labels.push(x);
+            heightData.push(calculateHeight(x));
+        }
+
+        // 2. Setup Chart.js configuration
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        const growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Chilli Plant Height (f(x) in cm)',
+                    data: heightData,
+                    borderColor: '#059669', // Emerald 600
+                    borderWidth: 3,
+                    backgroundColor: 'rgba(5, 150, 105, 0.05)',
+                    fill: true,
+                    tension: 0.3, 
+                    pointRadius: 4,
+                    pointHoverRadius: 8,
+                    pointHoverBackgroundColor: '#f59e0b', // Amber 500
+                    pointHoverBorderColor: '#fff',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `Height: ${context.parsed.y.toFixed(2)} cm (Click to analyze rate)`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Weeks Post-Transplant (Masa Lepas Ubah Tanam)',
+                            font: { weight: 'bold' }
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Height (cm)',
+                            font: { weight: 'bold' }
+                        },
+                        min: 0,
+                        max: 110
+                    }
+                },
+                // Triggered when user clicks anywhere on the canvas
+                onClick: (e) => {
+                    const activePoints = growthChart.getElementsAtEventForMode(e, 'nearest', { intersect: false }, true);
+                    
+                    if (activePoints.length > 0) {
+                        const index = activePoints[0].index;
+                        const selectedWeek = growthChart.data.labels[index];
+                        updateInspector(selectedWeek);
+                    }
+                }
+            }
+        });
+
+        // 3. UI Inspector Update Logic & Layman Explanations
+        function updateInspector(week) {
+            const height = calculateHeight(week);
+            const rate = calculateDerivative(week);
+
+            // Toggle visual panels
+            document.getElementById('inspector-initial').classList.add('hidden');
+            document.getElementById('inspector-content').classList.remove('hidden');
+
+            // Populate text elements
+            document.getElementById('out-week').innerText = `Week ${week.toFixed(1)}`;
+            document.getElementById('out-height').innerText = `${height.toFixed(1)} cm`;
+            document.getElementById('out-rate').innerText = `${rate.toFixed(2)} cm/wk`;
+
+            // Evaluate agrotech context based on the timeline position
+            let explanation = "";
+            if (week <= 2.5) {
+                explanation = `<strong>Early Establishment Phase:</strong> The plant is adapting to the field soil/fertigation medium. The small derivative value (${rate.toFixed(2)} cm/week) reflects slow initialization. Keep watering constant but avoid heavy fertilizer flushes.`;
+            } else if (week > 2.5 && week <= 5.5) {
+                explanation = `<strong>Vegetative Surge (Log Phase):</strong> The derivative is approaching or sitting at its peak! The plant is stretching faster than at any other period. It needs an optimal high-Nitrogen formulation (e.g., standard structural AB Mix adjustments) right now to support this aggressive cellular division.`;
+            } else if (week > 5.5 && week <= 8) {
+                explanation = `<strong>Inflection Point to Maturation:</strong> Notice that while the plant height is still rising, the derivative $f'(x)$ is beginning to drop. Growth is decelerating because the plant is reallocating energy toward flower bud initialization and canopy density. It's time to adjust EC levels to high Potassium/Phosphorus ratios.`;
+            } else {
+                explanation = `<strong>Terminal Plateaus / Harvest Readiness:</strong> The derivative drops close to zero (${rate.toFixed(2)} cm/week). Vertical growth has effectively halted because all photoassimilates are channeled into ripening the actual chilli pods. Focus purely on crop maintenance, pest defense, and harvesting cycles.`;
+            }
+
+            document.getElementById('out-explanation').innerHTML = explanation;
+        }
+    </script>
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/MathJax.js"></script>
+
+</body>
+</html>
